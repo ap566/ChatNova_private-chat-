@@ -90,7 +90,7 @@ $("auth-form").addEventListener("submit",async e=>{
   finally{$("auth-submit").disabled=false;}
 });
 $("google-signin").onclick=async()=>{
-  try{await persistenceReady;const result=await signInWithPopup(auth,new GoogleAuthProvider());await ensureProfile(result.user);}
+  try{await persistenceReady;const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await signInWithPopup(auth,provider);await ensureProfile(result.user);}
   catch(e){console.error("GOOGLE SIGN IN",e);authMessage(friendly(e));}
 };
 $("forgot-password").onclick=async()=>{
