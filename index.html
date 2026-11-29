@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10231d">
+  <title>ChatNova — Connect privately</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-card">
+      <div class="brand-mark">✦</div>
+      <h1>ChatNova</h1>
+      <p class="muted">Your conversations, together.</p>
+      <div class="auth-tabs">
+        <button class="tab active" id="show-login">Sign in</button>
+        <button class="tab" id="show-register">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label id="name-label" class="hidden">Display name
+          <input id="display-name" autocomplete="name" placeholder="Your name">
+        </label>
+        <label>Email address
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+        </label>
+        <button class="primary full" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <button class="text-button" id="forgot-password">Forgot password?</button>
+      <div class="or"><span></span>or<span></span></div>
+      <button class="google-button full" id="google-signin"><b class="google-g">G</b> Continue with Google</button>
+      <p id="auth-message" class="message" role="status"></p>
+      <p class="fine-print">By continuing, you agree to use ChatNova respectfully.</p>
+    </section>
+  </main>
+
+  <main id="app-screen" class="app-screen hidden">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="brand-inline"><span class="brand-mark small">✦</span><strong>ChatNova</strong></div>
+        <div class="header-actions">
+          <button class="icon-button" id="new-chat" title="New chat" aria-label="New chat">＋</button>
+          <button class="icon-button" id="settings" title="Profile" aria-label="Profile">⚙</button>
+          <button class="icon-button" id="signout" title="Sign out" aria-label="Sign out">↪</button>
+        </div>
+      </header>
+      <div class="self-profile" id="self-profile"></div>
+      <div class="search-wrap"><span>⌕</span><input id="chat-filter" placeholder="Search conversations"></div>
+      <div class="section-label">CHATS</div>
+      <div id="chat-list" class="chat-list"><div class="empty-hint">Your conversations will appear here.</div></div>
+      <footer class="sidebar-footer">Messages are synced through Firebase</footer>
+    </aside>
+    <section class="conversation" id="conversation">
+      <div class="welcome-panel">
+        <div class="welcome-icon">✦</div>
+        <h2>Welcome to ChatNova</h2>
+        <p>Choose a conversation or start a new chat.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="new-chat-dialog" class="modal">
+    <form method="dialog" class="modal-head"><h3>Start a conversation</h3><button class="icon-button" aria-label="Close">×</button></form>
+    <div class="modal-body">
+      <label>Search by exact username
+        <input id="user-search" placeholder="Enter username (without @)">
+      </label>
+      <button id="search-user" class="primary full" type="button">Search</button>
+      <div id="search-result" class="search-result"></div>
+      <p class="muted small-text">Ask the other person for their ChatNova username. Usernames are unique.</p>
+    </div>
+  </dialog>
+
+  <dialog id="profile-dialog" class="modal">
+    <form method="dialog" class="modal-head"><h3>Your profile</h3><button class="icon-button" aria-label="Close">×</button></form>
+    <form id="profile-form" class="modal-body">
+      <label>Display name<input id="profile-name" maxlength="40" required></label>
+      <label>Username<input id="profile-username" disabled></label>
+      <label>Email<input id="profile-email" disabled></label>
+      <button class="primary full" type="submit">Save display name</button>
+      <p id="profile-message" class="message"></p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
